@@ -1,5 +1,12 @@
 package com.nursyuhada.waterappmanagement;
 
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricManager;
@@ -7,13 +14,6 @@ import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 import androidx.security.crypto.EncryptedSharedPreferences;
 import androidx.security.crypto.MasterKey;
-
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.ImageButton; // <-- NEW IMPORT
-import android.widget.Toast;
 
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputLayout;
@@ -27,7 +27,7 @@ import java.security.GeneralSecurityException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.Executor; // <-- NEW IMPORT
+import java.util.concurrent.Executor;
 
 public class signinactivity extends AppCompatActivity {
 
@@ -149,7 +149,7 @@ public class signinactivity extends AppCompatActivity {
                         saveSecureData("user_password", password);
                     }
 
-                    startActivity(new Intent(getApplicationContext(), homepageactivity.class));
+                    startActivity(new Intent(getApplicationContext(), HomepageActivity.class));
                     finish();
                 } else {
                     mAuth.signOut();

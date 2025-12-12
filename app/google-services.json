@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "803196874495",
+    "project_id": "waterappmanagement-3e9f0",
+    "storage_bucket": "waterappmanagement-3e9f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:803196874495:android:95d58eee087cd6f59326ca",
+        "android_client_info": {
+          "package_name": "com.nursyuhada.waterappmanagement"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "803196874495-8ljs9r6rfce575rvo6au3t23k6tcvsp5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nursyuhada.waterappmanagement",
+            "certificate_hash": "daecdb48e27af633169121a2ce40c576dd230fd9"
+          }
+        },
+        {
+          "client_id": "803196874495-ofi6j55lvk9qfqqjiqak952v1oltrbhv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9dbF_2gsVt6Ws_1kndKViEkfrFb4w3n0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "803196874495-529fdc6l0j8ph8jbvfln4i2p6dqh202b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

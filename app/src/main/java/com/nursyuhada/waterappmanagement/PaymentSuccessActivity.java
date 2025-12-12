@@ -1,7 +1,5 @@
 package com.nursyuhada.waterappmanagement;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -35,7 +33,7 @@ public class PaymentSuccessActivity extends BaseActivity {
         // --- 4. Set listener for the "Done" button ---
         doneButton.setOnClickListener(v -> {
             // Navigate back to the main homepage
-            Intent homeIntent = new Intent(PaymentSuccessActivity.this, homepageactivity.class);
+            Intent homeIntent = new Intent(PaymentSuccessActivity.this, HomepageActivity.class);
             // Clear the activity stack so the user can't go back to the payment flow
             homeIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(homeIntent);
@@ -48,7 +46,7 @@ public class PaymentSuccessActivity extends BaseActivity {
     public void onBackPressed() {
         super.onBackPressed();
         // Similar to clicking the "Done" button
-        Intent homeIntent = new Intent(PaymentSuccessActivity.this, homepageactivity.class);
+        Intent homeIntent = new Intent(PaymentSuccessActivity.this, HomepageActivity.class);
         homeIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(homeIntent);
         finish();

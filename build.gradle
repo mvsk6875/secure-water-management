@@ -1,0 +1,15 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+// The old 'buildscript' block has been completely removed to resolve the conflict.
+
+plugins {
+    // Use the modern 'alias' syntax for all plugins.
+    // This tells Gradle that sub-projects might apply these plugins, but doesn't apply them here.
+    alias(libs.plugins.android.application) apply false
+
+
+
+    // FIX: Add the Google Services plugin using the alias from your libs.versions.toml file.
+    // This makes the 'com.google.gms.google-services' plugin available to your app module.
+    alias(libs.plugins.google.gms.google.services) apply false
+}

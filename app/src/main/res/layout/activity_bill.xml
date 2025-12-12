@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkblue"
+    android:orientation="vertical"
+    tools:context=".BillActivity">
+
+    <!-- TOP HEADER SECTION -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/back_btn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:onClick="BackBill"
+            android:src="@drawable/back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:fontFamily="@font/daretro_regular"
+            android:text="Bill History"
+            android:textColor="@color/lightblue"
+            android:textSize="24sp" />
+    </RelativeLayout>
+
+    <!--
+    THIS IS WHERE THE CHANGE IS.
+    The old hardcoded cards and text fields are gone.
+    They are replaced by this single RecyclerView which will display a dynamic list of bills.
+    Your BillActivity.java and BillAdapter.java will populate this list.
+    -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/bills_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/bill_row_item" />
+
+</LinearLayout>

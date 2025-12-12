@@ -1,19 +1,12 @@
 package com.nursyuhada.waterappmanagement;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.view.WindowManager; // Keep this for the security flag
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
-
-// Imports for Firestore are no longer needed here as this activity won't process payments directly
-// import com.google.firebase.firestore.FirebaseFirestore;
-// import com.google.firebase.firestore.FieldValue;
 
 import java.util.Locale;
 

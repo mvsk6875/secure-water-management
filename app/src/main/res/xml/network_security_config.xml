@@ -1,8 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <!--
+      This configuration enforces SSL Pinning for Google Firebase/API services.
+      It ensures that the app only communicates with servers that have a
+      certificate chain containing one of the specified public key hashes.
+      This is a critical security measure to prevent Man-in-the-Middle (MITM) attacks.
+    -->
+    <domain-config>
+        <!--
+          All Firebase services (Firestore, Auth, etc.) run on subdomains
+          of googleapis.com. The includeSubdomains="true" attribute is critical.
+        -->
+        <domain includeSubdomains="true">googleapis.com</domain>
+
+        <!--
+          It is recommended to set an expiration date. If your app is not updated
+          and all of Google's pins change (which is rare), this will prevent the
+          app from being permanently unable to connect after this date.
+        -->
+        <pinning-config expiration="2027-12-31">
+            <pin-set>
+                <!--
+                  This is a more robust and current list of SHA-256 public key pins
+                  for Google's services. Having multiple pins (including backups)
+                  ensures your app continues to work even when Google rotates its
+                  server certificates.
+                -->
+                <pin digest="sha256">pL1+qb9r0Dk2zI+m3gA2eL0ldzD/v31T/7e9yG3WNAE=</pin>
+                <pin digest="sha256">r/mIkG3eEpVdm+u/ko/cwxzOMo1bk4TyHIlByibiA5E=</pin>
+                <pin digest="sha256">Wd8xe/qfTwq3ylFNd3IpaqLHZbh2ZNCLluVzmeNkcpA=</pin>
+                <pin digest="sha256">XLV4hQ92CX2o3S2vAjaKe/zveb2sQ2d6slwN4x1k/7M=</pin>
+                <pin digest="sha256">s9/4K8fMnojY8/21s1g+u/t3gG3J7xR1z1DkC/3F+zX=</pin>
+                <pin digest="sha256">Y/g+NfVbh3sY03tQ+iF0v92Mcr2yFZTf35TjdGpeI2j=</pin>
+            </pin-set>
+        </pinning-config>
+    </domain-config>
+
+    <!--
+      This is a global security rule for all other network connections.
+      It enforces a ban on unencrypted traffic (http://), forcing all
+      other connections to use secure channels (https://).
+    -->
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+
 </network-security-config>

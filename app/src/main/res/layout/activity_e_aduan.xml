@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".eaduanactivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+
+            <!-- 1. MERGED: Top Header from your new design, using your requested 'help_image' -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="@color/lightblue"
+                android:padding="20dp">
+
+                <!-- Your requested Image -->
+                <ImageView
+                    android:id="@+id/help_image"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/eaduan" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/help_image"
+                    android:layout_centerHorizontal="true"
+                    android:fontFamily="@font/daretro_regular"
+                    android:text="E-Aduan"
+                    android:textColor="@color/darkblue"
+                    android:textSize="20sp" />
+
+                <!-- Functional Back Button from the simple layout -->
+                <ImageButton
+                    android:id="@+id/back_eaduan"
+                    android:layout_width="28dp"
+                    android:layout_height="22dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/back"
+                    android:onClick="BackEAduan" />
+            </RelativeLayout>
+
+            <!-- 2. MERGED: Guide Card from your new design, using your requested 'guide_logo' -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-40dp"
+                android:padding="10dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="10dp"
+                    app:cardBackgroundColor="@color/softyellow"
+                    app:cardCornerRadius="20dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="15dp">
+
+                        <!-- Your requested Image -->
+                        <ImageView
+                            android:id="@+id/guide_logo"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_centerHorizontal="true"
+                            android:src="@drawable/waterrs" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/guide_logo"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="5dp"
+                            android:fontFamily="@font/daretro_regular"
+                            android:gravity="center"
+                            android:text="Facing recurrent or prolonged issues?\nLodge your aduan here."
+                            android:textColor="@color/darkblue"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- 3. MERGED: Complaint Input Form from the simple, functional layout -->
+            <!-- 3. MERGED: Complaint Input Form from the simple, functional layout -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/kbcloudyday"
+                    android:text="Describe your issue"
+                    android:textColor="@color/darkblue"
+                    android:textSize="18sp"
+                    android:layout_gravity="center_horizontal" /> <!-- THIS LINE IS THE FIX -->
+
+
+                <EditText
+                    android:id="@+id/aduan"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/black_border"
+                    android:gravity="top"
+                    android:hint="Explain the problem here..."
+                    android:padding="10dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/upload_photo_button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="15dp"
+                    android:onClick="showPhotoUploadToast"
+                    android:text="Upload Photo"
+                    app:icon="@drawable/outline_add_a_photo_24" />
+
+                <!-- The essential Submit Button -->
+                <Button
+                    android:id="@+id/eaduan_btn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="@color/darkblue"
+                    android:fontFamily="@font/kbcloudyday"
+                    android:text="Submit Aduan"
+                    android:textColor="@android:color/white" />
+
+            </LinearLayout>
+
+            <!-- 4. MERGED: Emergency Card from your new design -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:elevation="10dp"
+                    android:onClick="EmergencyEAduan"
+                    app:cardBackgroundColor="#F19390"
+                    app:cardCornerRadius="20dp">
+
+                    <!-- Your requested Emergency Layout -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="15dp">
+
+                        <ImageView
+                            android:id="@+id/emergency_logo"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:src="@drawable/eaduan2" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="15dp"
+                            android:layout_toEndOf="@id/emergency_logo"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="EMERGENCY?"
+                                android:textColor="@color/black"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="Get in touch with our helpline."
+                                android:textColor="@color/black"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- This progress bar remains at the root to overlay everything when visible, preventing crashes -->
+    <ProgressBar
+        android:id="@+id/eaduan_progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+</RelativeLayout>

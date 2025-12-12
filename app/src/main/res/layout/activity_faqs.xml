@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".faqs">
+
+    <!-- Use a ScrollView as the main container to handle different screen sizes -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="30dp">
+
+            <!-- Header Section -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="@color/lightblue"
+                android:padding="20dp">
+
+                <ImageView
+                    android:id="@+id/help_image"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/faq" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="80dp"
+                    android:fontFamily="@font/daretro_regular"
+                    android:text="Frequently Asked Questions"
+                    android:textAlignment="center"
+                    android:textColor="@color/darkblue"
+                    android:textSize="22sp" />
+
+                <ImageButton
+                    android:id="@+id/Back"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="30dp"
+                    android:background="@drawable/back"
+                    android:onClick="BackFaqs" />
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/kbcloudyday"
+                android:text="Tap on a question to reveal the answer."
+                android:textAlignment="center"
+                android:textColor="@color/darkblue" />
+
+            <!-- Container for all the FAQ cards -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Card 1 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_faq1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    app:cardBackgroundColor="@color/softyellow"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_toStartOf="@id/arrow1"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="How does water news work?"
+                                android:textColor="@color/darkblue"
+                                android:textSize="16sp" />
+
+                            <ImageView
+                                android:id="@+id/arrow1"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_alignParentEnd="true"
+                                android:src="@drawable/ic_arrow_down" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/answer1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Enter the desired date in the search bar to view updates for that specific day."
+                            android:textColor="@color/darkblue"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Card 2 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_faq2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    app:cardBackgroundColor="@color/softyellow"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_toStartOf="@id/arrow2"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="How do I contact support?"
+                                android:textColor="@color/darkblue"
+                                android:textSize="16sp" />
+
+                            <ImageView
+                                android:id="@+id/arrow2"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_alignParentEnd="true"
+                                android:src="@drawable/ic_arrow_down" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/answer2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="You can use the 'E-Aduan' feature for complaints or check the 'Help Line' page for our phone number."
+                            android:textColor="@color/darkblue"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Card 3 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_faq3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    app:cardBackgroundColor="@color/softyellow"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_toStartOf="@id/arrow3"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="What region is covered?"
+                                android:textColor="@color/darkblue"
+                                android:textSize="16sp" />
+
+                            <ImageView
+                                android:id="@+id/arrow3"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_alignParentEnd="true"
+                                android:src="@drawable/ic_arrow_down" />
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/answer3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="This app currently covers water services for the Klang Valley area only."
+                            android:textColor="@color/darkblue"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- FIX: Renamed card_faq5 to card_faq4 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_faq4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    app:cardBackgroundColor="@color/softyellow"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_toStartOf="@id/arrow4"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="How do I update my profile?"
+                                android:textColor="@color/darkblue"
+                                android:textSize="16sp" />
+
+                            <!-- FIX: Renamed arrow5 to arrow4 -->
+                            <ImageView
+                                android:id="@+id/arrow4"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_alignParentEnd="true"
+                                android:src="@drawable/ic_arrow_down" />
+                        </RelativeLayout>
+
+                        <!-- FIX: Renamed answer5 to answer4 -->
+                        <TextView
+                            android:id="@+id/answer4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Go to 'My Account' from the dashboard. Your details are automatically loaded from our database."
+                            android:textColor="@color/darkblue"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- FIX: Renamed card_faq6 to card_faq5 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_faq5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    app:cardBackgroundColor="@color/softyellow"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="15dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_toStartOf="@id/arrow5"
+                                android:fontFamily="@font/daretro_regular"
+                                android:text="Why is my bill higher than usual?"
+                                android:textColor="@color/darkblue"
+                                android:textSize="16sp" />
+
+                            <!-- FIX: Renamed arrow6 to arrow5 -->
+                            <ImageView
+                                android:id="@+id/arrow5"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_alignParentEnd="true"
+                                android:src="@drawable/ic_arrow_down" />
+                        </RelativeLayout>
+
+                        <!-- FIX: Renamed answer6 to answer5 -->
+                        <TextView
+                            android:id="@+id/answer5"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="This usually happens due to increased usage or a pipe leak. Please check your pipes or report an issue via E-Aduan."
+                            android:textColor="@color/darkblue"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- NOTE: Since card_faq6 has been removed from the layout,
+                     you should also remove the corresponding variables and logic for it
+                     in your faqs.java file to prevent another crash. -->
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

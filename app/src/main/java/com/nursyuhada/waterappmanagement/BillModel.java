@@ -1,6 +1,6 @@
 package com.nursyuhada.waterappmanagement;
 
-import com.google.firebase.firestore.Exclude; // <-- IMPORT THIS
+import com.google.firebase.firestore.Exclude;
 
 public class BillModel {
 

@@ -4,18 +4,20 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-// --- 1. IMPORT FIREBASE LIBRARIES ---
-import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+// 1. IMPORT THE SECURE CLASS
+import java.security.SecureRandom;
 import java.util.HashMap;
 import java.util.Map;
-// --- END OF IMPORTS ---
 
 public class CardDetailsActivity extends BaseActivity {
 
@@ -25,7 +27,6 @@ public class CardDetailsActivity extends BaseActivity {
     private String billId;
     private double billAmount;
 
-    // --- 2. DECLARE FIRESTORE ---
     private FirebaseFirestore db;
 
     @Override
@@ -34,7 +35,6 @@ public class CardDetailsActivity extends BaseActivity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_card_details);
 
-        // --- 3. INITIALIZE FIRESTORE ---
         db = FirebaseFirestore.getInstance();
 
         payButton = findViewById(R.id.pay_now_button);
@@ -56,18 +56,22 @@ public class CardDetailsActivity extends BaseActivity {
         payButton.setEnabled(false);
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // --- 4. CALL THE FIRESTORE UPDATE ---
+            if (isFinishing() || isDestroyed()) {
+                Log.w("CardDetails", "Activity is finishing or destroyed. Aborting card payment task.");
+                return;
+            }
             updateBillStatusInFirestore();
         }, 2000);
     }
 
-    // --- 5. ADD THE FIRESTORE UPDATE METHOD (same as the other file) ---
     private void updateBillStatusInFirestore() {
         if (billId == null || billId.isEmpty()) {
-            Toast.makeText(this, "Critical Error: Bill ID is missing.", Toast.LENGTH_LONG).show();
-            payButton.setText("Pay Now");
-            progressBar.setVisibility(View.GONE);
-            payButton.setEnabled(true);
+            if (!isFinishing()) {
+                Toast.makeText(this, "Critical Error: Bill ID is missing.", Toast.LENGTH_LONG).show();
+                payButton.setText("Pay Now");
+                progressBar.setVisibility(View.GONE);
+                payButton.setEnabled(true);
+            }
             return;
         }
 
@@ -78,21 +82,35 @@ public class CardDetailsActivity extends BaseActivity {
         db.collection("bills").document(billId)
                 .update(updates)
                 .addOnSuccessListener(aVoid -> {
-                    // SUCCESS: Now go to the success screen.
-                    goToSuccessScreen();
+                    if (!isFinishing()) {
+                        Log.d("CardDetails", "Firestore update successful. Navigating to success screen.");
+                        goToSuccessScreen();
+                    }
                 })
                 .addOnFailureListener(e -> {
-                    // FAILURE: Show an error.
-                    Toast.makeText(CardDetailsActivity.this, "Payment failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                    payButton.setText("Pay Now");
-                    progressBar.setVisibility(View.GONE);
-                    payButton.setEnabled(true);
+                    if (!isFinishing()) {
+                        Log.e("CardDetails", "Payment failed.", e);
+                        Toast.makeText(CardDetailsActivity.this, "Payment failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        payButton.setText("Pay Now");
+                        progressBar.setVisibility(View.GONE);
+                        payButton.setEnabled(true);
+                    }
                 });
     }
 
     private void goToSuccessScreen() {
+        // --- START: SECURITY FIX IMPLEMENTATION ---
+
+        // 2. CREATE an instance of SecureRandom
+        SecureRandom secureRandom = new SecureRandom();
+
+        // 3. GENERATE a secure random 6-digit number (100000 - 999999)
+        int secureReceiptNumber = 100000 + secureRandom.nextInt(900000);
+        String receiptRef = "CARD-" + secureReceiptNumber; // Create a secure and unique reference
+
+        // --- END: SECURITY FIX IMPLEMENTATION ---
+
         Intent intent = new Intent(CardDetailsActivity.this, PaymentSuccessActivity.class);
-        String receiptRef = "DUMMY-CARD-" + System.currentTimeMillis();
         intent.putExtra(PaymentSuccessActivity.EXTRA_RECEIPT_REF, receiptRef);
         intent.putExtra(PaymentSuccessActivity.EXTRA_PAID_AMOUNT, billAmount);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);

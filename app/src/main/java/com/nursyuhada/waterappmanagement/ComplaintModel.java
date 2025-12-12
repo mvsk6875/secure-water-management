@@ -1,33 +1,65 @@
 package com.nursyuhada.waterappmanagement;
 
+import com.google.firebase.firestore.Exclude;
 import com.google.firebase.firestore.ServerTimestamp;
+
 import java.util.Date;
 
 // This class is a "model" for a single complaint document in Firestore.
 public class ComplaintModel {
 
     // These variable names MUST match the field names in your Firestore "complaints" collection.
-
-    // --- FIX: Changed "complaint" to "details" to match what you save in eaduanactivity ---
     private String details;
     private String status;
+    private String category;
 
-    // --- FIX: Changed "date" to "timestamp" to match what you save in eaduanactivity ---
+    // ******************** START: PASTE THE NEW CODE HERE ********************
+    // This variable name MUST match the "user_uid" field in your Firestore database.
+    private String user_uid;
+
+    // --- GETTERS AND SETTERS for user_uid ---
+
+    public String getUser_uid() {
+        return user_uid;
+    }
+
+    public void setUser_uid(String user_uid) {
+        this.user_uid = user_uid;
+    }
+    // ********************* END: PASTE THE NEW CODE HERE *********************
+
     @ServerTimestamp // This annotation helps Firebase manage the timestamp automatically
     private Date timestamp;
+
+    // --- START: ADDED CODE TO FIX THE ERROR ---
+    private String documentId;
+
+    // The @Exclude annotation tells Firestore not to save this field back to the database,
+    // as it's metadata we are using only within the app.
+    @Exclude
+    public String getDocumentId() {
+        return documentId;
+    }
+
+    public void setDocumentId(String documentId) {
+        this.documentId = documentId;
+    }
+    // --- END: ADDED CODE ---
+
 
     // IMPORTANT: An empty constructor is required for Firestore's automatic data conversion.
     public ComplaintModel() {}
 
-    public ComplaintModel(String details, String status, Date timestamp) {
+    // This constructor is useful for creating objects manually if needed.
+    public ComplaintModel(String details, String status, String category, Date timestamp) {
         this.details = details;
         this.status = status;
+        this.category = category;
         this.timestamp = timestamp;
     }
 
     // --- Getters (Required for the adapter to read data) ---
 
-    // --- FIX: Renamed getter to match the new variable name ---
     public String getDetails() {
         return details;
     }
@@ -36,7 +68,10 @@ public class ComplaintModel {
         return status;
     }
 
-    // --- FIX: Renamed getter to match the new variable name ---
+    public String getCategory() {
+        return category;
+    }
+
     public Date getTimestamp() {
         return timestamp;
     }
@@ -44,7 +79,6 @@ public class ComplaintModel {
 
     // --- Setters (Optional, but good practice) ---
 
-    // --- FIX: Renamed setter to match the new variable name ---
     public void setDetails(String details) {
         this.details = details;
     }
@@ -53,7 +87,10 @@ public class ComplaintModel {
         this.status = status;
     }
 
-    // --- FIX: Renamed setter to match the new variable name ---
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
     public void setTimestamp(Date timestamp) {
         this.timestamp = timestamp;
     }

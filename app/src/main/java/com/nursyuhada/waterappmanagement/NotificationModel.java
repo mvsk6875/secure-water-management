@@ -2,6 +2,7 @@
 package com.nursyuhada.waterappmanagement;
 
 import com.google.firebase.firestore.ServerTimestamp;
+
 import java.util.Date;
 
 public class NotificationModel {

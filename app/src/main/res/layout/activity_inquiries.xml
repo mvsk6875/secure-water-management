@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".inquiries">
+
+    <!-- =========== Header Section (from your original design) =========== -->
+    <RelativeLayout
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@color/lightblue"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/help_image"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_centerHorizontal="true"
+            android:src="@drawable/inquiries" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/help_image"
+            android:layout_centerHorizontal="true"
+            android:fontFamily="@font/daretro_regular"
+            android:text="Inquiries"
+            android:textColor="@color/darkblue"
+            android:textSize="20sp" />
+
+        <!-- Back Button - it uses the BackInquiries method from your Java file -->
+        <ImageButton
+            android:id="@+id/Back"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/back"
+            android:onClick="BackInquiries" />
+
+    </RelativeLayout>
+
+    <!-- Subtitle text, styled like your original -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/subtitle_card"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@id/header_layout"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="-25dp"
+        android:layout_marginEnd="20dp"
+        android:elevation="10dp"
+        app:cardBackgroundColor="@color/softyellow"
+        app:cardCornerRadius="20dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/daretro_regular"
+                android:includeFontPadding="false"
+                android:text="Get in touch with us"
+                android:textColor="@color/darkblue"
+                android:textSize="13sp" />
+        </RelativeLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+
+    <!-- =========== Input Section (from the new, functional layout) =========== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/subtitle_card"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <!-- FIX: Using modern TextInputLayout for Subject -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Subject">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inquiry_subject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- FIX: Using modern TextInputLayout for Message -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="Your Message">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inquiry_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:lines="5" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+
+    <!-- =========== Submit Button (Positioned at the bottom) =========== -->
+    <Button
+        android:id="@+id/submit_inquiry_btn"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="20dp"
+        android:backgroundTint="@color/darkblue"
+        android:text="Send Message"
+        android:textColor="@android:color/white"
+        android:textSize="18sp" />
+
+    <!--
+      START OF FIX: ProgressBar added here.
+      It's centered in the parent RelativeLayout and initially hidden.
+    -->
+    <ProgressBar
+        android:id="@+id/inquiry_progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone"
+        tools:visibility="visible" />
+    <!-- END OF FIX -->
+
+</RelativeLayout>
